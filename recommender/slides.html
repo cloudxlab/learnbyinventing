@@ -13,6 +13,8 @@
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
 
   <style>
+    .reveal .slides section div.fragment:not(.visible) { display: none; }
+    .reveal .slides section div.fragment.visible { display: block; }
     .reveal { font-family: Georgia, serif; margin-top: 25px; }
     .reveal .slide-content { font-size: 0.55em; }
     .reveal h1 { font-size: 1.8em; }
@@ -230,7 +232,7 @@ print(ratings.shape)   # (25, ~15) — a few people dropped</code></pre>
       <section>
         <div class="slide-content">
   <p>Write min-max scaling <strong>per person</strong> (each column):</p>
-  <div class="code-stack" style="min-height:10em;">
+  <div class="code-stack" style="min-height:9em;">
     <div class="code-step fragment fade-out" data-fragment-index="1">
 <pre><code># Scale each person's ratings to [0, 1]
 # scaled = (ratings - ???) / (??? - ???)
@@ -257,7 +259,7 @@ print(scaled.max())   # all 1.0</code></pre>
         <div class="slide-content">
   <p>We still have NaN everywhere. We need a number in every cell to do
   math. Fill each NaN with that person&rsquo;s average:</p>
-  <div class="code-stack" style="min-height:11em;">
+  <div class="code-stack" style="min-height:9em;">
     <div class="code-step fragment fade-out" data-fragment-index="1">
 <pre><code># Fill NaN values with each person's mean rating
 # filled = ???
@@ -322,7 +324,7 @@ print(filled.isna().sum().sum())   # 0 — no missing values!</code></pre>
       <section>
         <div class="slide-content">
   <p>Write <code>similarity(a, b)</code> using cosine similarity:</p>
-  <div class="code-stack" style="min-height:12em;">
+  <div class="code-stack" style="min-height:9em;">
     <div class="code-step fragment fade-out" data-fragment-index="2">
 <pre><code>def similarity(a, b):
     # Cosine similarity: dot(a,b) / (|a| * |b|)
@@ -366,7 +368,7 @@ print(similarity(a, b))   # ~0.91 — very similar!</code></pre>
       <section>
         <div class="slide-content">
   <p>Convert each column to a unit vector (length&nbsp;1):</p>
-  <div class="code-stack" style="min-height:10em;">
+  <div class="code-stack" style="min-height:9em;">
     <div class="code-step fragment fade-out" data-fragment-index="1">
 <pre><code>M = filled.values   # shape: (25, 15) — movies × people
 
@@ -400,7 +402,7 @@ print(np.sqrt((uM**2).sum(axis=0)))   # all 1.0</code></pre>
     $\mathbf{u}_i \cdot \mathbf{u}_j$. Since we already normalised to unit
     length, the dot product <em>is</em> the cosine similarity.</p>
   </div>
-  <div class="code-stack fragment" style="min-height:11em;" data-fragment-index="1">
+  <div class="code-stack fragment" style="min-height:9em;" data-fragment-index="1">
     <div class="code-step fragment fade-out" data-fragment-index="2">
 <pre><code># Compute the full similarity matrix in one line
 # S = ???
@@ -419,7 +421,7 @@ print(sim.round(2))</code></pre>
       <section>
         <div class="slide-content">
   <p>Who is each person&rsquo;s &ldquo;taste twin&rdquo;?</p>
-  <div class="code-stack" style="min-height:12em;">
+  <div class="code-stack" style="min-height:9em;">
     <div class="code-step fragment fade-out" data-fragment-index="1">
 <pre><code>def most_similar(person):
     # Return the person most similar (excluding themselves)
@@ -474,7 +476,7 @@ print(most_similar("SandeepGiri"))   # Madhuri (0.91)</code></pre>
   <p>First, find which movies a person hasn&rsquo;t rated yet &mdash; those
   are our candidates. Use the <strong>original</strong> <code>ratings</code>
   (with NaN), not <code>filled</code>:</p>
-  <div class="code-stack" style="min-height:12em;">
+  <div class="code-stack" style="min-height:9em;">
     <div class="code-step fragment fade-out" data-fragment-index="1">
 <pre><code>def unrated_movies(person):
     # Return list of movies this person hasn't rated
@@ -515,7 +517,7 @@ print(unrated_movies("SandeepGiri"))
       <section>
         <div class="slide-content">
   <p>Write <code>recommend(person, k=3)</code>:</p>
-  <div class="code-stack" style="min-height:10em;">
+  <div class="code-stack" style="min-height:9em;">
     <div class="code-step fragment fade-out" data-fragment-index="2">
 <pre><code>def recommend(person, k=3):
     candidates = unrated_movies(person)
@@ -592,7 +594,7 @@ print(recommend("SandeepGiri"))   # ['Dangal', ...]</code></pre>
       <section>
         <div class="slide-content">
   <p>Write it:</p>
-  <div class="code-stack" style="min-height:10em;">
+  <div class="code-stack" style="min-height:9em;">
     <div class="code-step fragment fade-out" data-fragment-index="2">
 <pre><code># Normalise each ROW to unit length
 row_lengths = np.sqrt((M**2).sum(axis=1, keepdims=True))
