@@ -13,10 +13,10 @@
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
 
   <style>
-    .reveal .slides section div.fragment:not(.visible) { display: none; }
-    .reveal .slides section div.fragment.visible { display: block; }
+    .reveal .slides section div.fragment:not(.visible):not(.fade-out) { display: none; }
+    .reveal .slides section div.fragment.visible:not(.fade-out) { display: block; }
     .reveal { font-family: Georgia, serif; margin-top: 25px; }
-    .reveal .slide-content { font-size: 0.55em; }
+    .reveal .slide-content { font-size: 0.55em; width: 85%; margin: 0 auto; overflow-wrap: break-word; }
     .reveal h1 { font-size: 1.8em; }
     .reveal h2 { font-size: 1.4em; color: #7a6b3a; border-bottom: 2px solid #c8a96e; padding-bottom: 0.3em; }
     .reveal h3 { font-size: 1.1em; }
@@ -284,10 +284,10 @@ print(filled.isna().sum().sum())   # 0 — no missing values!</code></pre>
         <div class="slide-content">
   <p><strong>Quick Check:</strong> Why do we normalise per person before
   comparing tastes?</p>
-  <p><strong>A.</strong> To make the matrix square &nbsp;&nbsp;
+  <p><strong>A.</strong> To make the matrix square<br>
   <strong>B.</strong> To strip the rating scale so only the preference
-  pattern remains &nbsp;&nbsp;
-  <strong>C.</strong> To remove NaN values &nbsp;&nbsp;
+  pattern remains<br>
+  <strong>C.</strong> To remove NaN values<br>
   <strong>D.</strong> To sort the movies alphabetically</p>
   <div class="fragment" data-fragment-index="0">
     <p style="padding:0.5em; background:#e8f5e9; border-radius:5px;">
@@ -356,8 +356,8 @@ print(similarity(a, b))   # ~0.91 — very similar!</code></pre>
       <section>
         <div class="slide-content">
   <p>We need to compare <em>every</em> person to <em>every</em> other person.
-  With 15 people, that&rsquo;s $15 \times 15 = 225$ pairs. Can we do it
-  in one line?</p>
+  With 15 people, that&rsquo;s $15 \times 15 = 225$ pairs.</p>
+  <p>Can we do it in one line?</p>
   <div class="fragment" data-fragment-index="0">
     <p>Yes &mdash; if we turn each column into a <strong>unit vector</strong>
     first. Then a simple matrix multiply gives all cosine similarities at once.</p>
@@ -448,10 +448,9 @@ print(most_similar("SandeepGiri"))   # Madhuri (0.91)</code></pre>
         <div class="slide-content">
   <p><strong>Quick Check:</strong> Why do we convert to unit vectors
   <em>before</em> the matrix multiply?</p>
-  <p><strong>A.</strong> To make the matrix invertible &nbsp;&nbsp;
-  <strong>B.</strong> So that the dot product equals cosine similarity
-  &nbsp;&nbsp;
-  <strong>C.</strong> To reduce the number of columns &nbsp;&nbsp;
+  <p><strong>A.</strong> To make the matrix invertible<br>
+  <strong>B.</strong> So that the dot product equals cosine similarity<br>
+  <strong>C.</strong> To reduce the number of columns<br>
   <strong>D.</strong> To remove negative values</p>
   <div class="fragment" data-fragment-index="0">
     <p style="padding:0.5em; background:#e8f5e9; border-radius:5px;">
@@ -554,11 +553,10 @@ print(recommend("SandeepGiri"))   # ['Dangal', ...]</code></pre>
         <div class="slide-content">
   <p><strong>Quick Check:</strong> A brand-new user signs up and hasn&rsquo;t
   rated any movies. What happens when we try to recommend movies?</p>
-  <p><strong>A.</strong> The system recommends the most popular movies
-  &nbsp;&nbsp;
+  <p><strong>A.</strong> The system recommends the most popular movies<br>
   <strong>B.</strong> The similarity vector is all zeros &mdash; no direction,
-  no meaningful recommendations &nbsp;&nbsp;
-  <strong>C.</strong> It crashes with a division error &nbsp;&nbsp;
+  no meaningful recommendations<br>
+  <strong>C.</strong> It crashes with a division error<br>
   <strong>D.</strong> It works fine using the defaults</p>
   <div class="fragment" data-fragment-index="0">
     <p style="padding:0.5em; background:#e8f5e9; border-radius:5px;">
@@ -640,9 +638,9 @@ print(most_similar_movie("3 Idiots"))
         <div class="slide-content">
   <p><strong>Quick Check:</strong> Netflix has ~300 million users and ~20,000
   titles. Which approach produces a smaller similarity matrix?</p>
-  <p><strong>A.</strong> User-user (300M &times; 300M) &nbsp;&nbsp;
-  <strong>B.</strong> Item-item (20K &times; 20K) &nbsp;&nbsp;
-  <strong>C.</strong> Both are the same size &nbsp;&nbsp;
+  <p><strong>A.</strong> User-user (300M &times; 300M)<br>
+  <strong>B.</strong> Item-item (20K &times; 20K)<br>
+  <strong>C.</strong> Both are the same size<br>
   <strong>D.</strong> Neither is feasible</p>
   <div class="fragment" data-fragment-index="0">
     <p style="padding:0.5em; background:#e8f5e9; border-radius:5px;">
@@ -736,6 +734,7 @@ print(most_similar_movie("3 Idiots"))
       transition: 'slide',
       width: window.innerWidth <= 480 ? 500 : (window.innerWidth <= 600 ? 700 : 1200),
       height: window.innerWidth <= 480 ? Math.round(500 * window.innerHeight / window.innerWidth) : (window.innerWidth <= 600 ? Math.round(700 * window.innerHeight / window.innerWidth) : 700),
+      margin: 0.08,
       minScale: 0.1,
       maxScale: 2.0,
     });
@@ -745,16 +744,18 @@ print(most_similar_movie("3 Idiots"))
       var pct = Math.min(100, (current / total) * 100);
       document.getElementById('top-progress-bar').style.width = pct + '%';
     }
-    Reveal.on('slidechanged', function() { updateProgress(); });
+    Reveal.on('slidechanged', function() { updateProgress(); Reveal.layout(); });
+    Reveal.on('fragmentshown', function() { Reveal.layout(); });
+    Reveal.on('fragmenthidden', function() { Reveal.layout(); });
     Reveal.on('ready', function() {
       updateProgress();
+      setTimeout(function() { Reveal.layout(); }, 100);
       document.querySelectorAll('.code-stack').forEach(function(el) {
         var section = el.closest('section');
         if (section && !section.querySelector('.exercise-badge')) {
           var badge = document.createElement('span');
           badge.className = 'exercise-badge';
           badge.textContent = '✍ Your turn';
-          section.style.position = 'relative';
           section.appendChild(badge);
           var firstP = section.querySelector('.slide-content > p:first-child');
           if (firstP) firstP.style.paddingRight = '5em';
