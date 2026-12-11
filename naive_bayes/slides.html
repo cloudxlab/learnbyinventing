@@ -455,13 +455,12 @@ print(predict_one_feature(data, "Outlook", "Sunny", "Play", ["Yes","No"]))
   <p><strong>Quick Check:</strong> You just multiplied P(Sunny | Yes)
   &times; P(Hot | Yes). This multiplication is only valid under a specific
   assumption. What is it?</p>
-  <p><strong>A.</strong> Outlook and Temperature must have the same number
-  of values &nbsp;&nbsp;
-  <strong>B.</strong> Outlook and Temperature are <em>independent</em>
-  given the label &mdash; knowing one tells you nothing about the other
-  (once you already know whether we played) &nbsp;&nbsp;
-  <strong>C.</strong> The dataset must have at least 100 rows &nbsp;&nbsp;
-  <strong>D.</strong> All probabilities must be greater than 0.5</p>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.5em 1.5em; text-align:left; font-size:0.9em;">
+    <div><strong>A.</strong> Outlook and Temperature must have the same number of values</div>
+    <div><strong>B.</strong> Outlook and Temperature are <em>independent</em> given the label &mdash; knowing one tells you nothing about the other (once you already know whether we played)</div>
+    <div><strong>C.</strong> The dataset must have at least 100 rows</div>
+    <div><strong>D.</strong> All probabilities must be greater than 0.5</div>
+  </div>
   <div class="fragment" data-fragment-index="0">
     <p style="padding:0.5em; background:#e8f5e9; border-radius:5px;">
     <strong>Answer: B.</strong> This is the <em>naive</em> in Naive Bayes.
@@ -555,7 +554,7 @@ print(predict_two_features(data, "Outlook", "Sunny",
 
       <section>
         <div class="slide-content">
-  <p>You&rsquo;ve seen the pattern: for each label, start with the
+  <p style="font-size:0.9em;">You&rsquo;ve seen the pattern: for each label, start with the
   prior and multiply by one conditional probability per feature.
   Generalize to any number of features:</p>
   <div class="code-stack" style="min-height:12em;">
@@ -601,10 +600,12 @@ print(predict(data, {"Outlook":"Sunny","Temp":"Hot",
   <p><strong>Quick Check:</strong> your <code>predict</code> computes, for
   each class $c$: $\text{Score}(c) = P(c) \times \prod_{i} P(f_i \mid c)$.
   What does the $\prod$ symbol mean?</p>
-  <p><strong>A.</strong> Add up all the feature probabilities &nbsp;&nbsp;
-  <strong>B.</strong> Take the average &nbsp;&nbsp;
-  <strong>C.</strong> Multiply all of them together &nbsp;&nbsp;
-  <strong>D.</strong> Pick the largest one</p>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.5em 1.5em; text-align:left; font-size:0.9em;">
+    <div><strong>A.</strong> Add up all the feature probabilities</div>
+    <div><strong>B.</strong> Take the average</div>
+    <div><strong>C.</strong> Multiply all of them together</div>
+    <div><strong>D.</strong> Pick the largest one</div>
+  </div>
   <div class="fragment" data-fragment-index="0">
     <p style="padding:0.5em; background:#e8f5e9; border-radius:5px;">
     <strong>Answer: C.</strong> $\prod$ means &ldquo;product&rdquo; &mdash;
@@ -732,14 +733,12 @@ print(predict_smooth(data, {"Outlook":"Overcast","Temp":"Hot",
         <div class="slide-content">
   <p><strong>Quick Check:</strong> Laplace smoothing adds 1 to every
   count. What would happen if you added <strong>1000</strong> instead?</p>
-  <p><strong>A.</strong> More accurate &mdash; more &ldquo;data&rdquo;
-  &nbsp;&nbsp;
-  <strong>B.</strong> Nothing &mdash; relative ordering stays the same
-  &nbsp;&nbsp;
-  <strong>C.</strong> All probabilities approach 1/k (uniform) &mdash; the
-  fake counts overwhelm the real data, and the classifier ignores evidence
-  &nbsp;&nbsp;
-  <strong>D.</strong> Python crashes with overflow</p>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.5em 1.5em; text-align:left; font-size:0.9em;">
+    <div><strong>A.</strong> More accurate &mdash; more &ldquo;data&rdquo;</div>
+    <div><strong>B.</strong> Nothing &mdash; relative ordering stays the same</div>
+    <div><strong>C.</strong> All probabilities approach 1/k (uniform) &mdash; the fake counts overwhelm the real data, and the classifier ignores evidence</div>
+    <div><strong>D.</strong> Python crashes with overflow</div>
+  </div>
   <div class="fragment" data-fragment-index="0">
     <p style="padding:0.5em; background:#e8f5e9; border-radius:5px;">
     <strong>Answer: C.</strong> With a huge smoothing value, fake counts
@@ -973,13 +972,13 @@ print("yours: ", nb.predict(X_train))</code></pre>
 
       <section>
         <div class="slide-content">
-  <p><strong>Continuous features:</strong> your classifier works with
+  <p style="font-size:0.9em;"><strong>Continuous features:</strong> your classifier works with
   categories (Sunny, Rainy). But what about actual numbers like
   temperature = 72.3&deg;F?</p>
-  <p>P(Temp = 72.3 | Yes) is essentially zero &mdash; that exact value
+  <p style="font-size:0.9em;">P(Temp = 72.3 | Yes) is essentially zero &mdash; that exact value
   probably never appeared in training.</p>
   <p><strong>Two approaches:</strong></p>
-  <ol>
+  <ol style="font-size:0.8em;">
     <li><strong>Bin the numbers</strong> into categories (Cold: &lt;60,
     Mild: 60&ndash;80, Hot: &gt;80) and use your existing classifier.</li>
     <li><strong>Gaussian NB:</strong> assume numerical features follow a
@@ -1029,7 +1028,7 @@ print("yours: ", nb.predict(X_train))</code></pre>
       <section>
         <div class="slide-content">
   <p><strong>Reflection &mdash; what did you just build?</strong></p>
-  <ol style="line-height:1.8; font-size:0.95em;">
+  <ol style="line-height:1.8; font-size:0.85em;">
     <li>What is a prior probability? Why is it useful even before you look
     at any features?</li>
     <li>What does &ldquo;naive&rdquo; mean in Naive Bayes? Is the assumption
