@@ -1,0 +1,1 @@
+- [No Attribution](feedback_no-attribution.md) — User wants commits without Co-Authored-By lines
